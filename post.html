@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Post — Tuan Trung (PNO)</title>
+  <link rel="stylesheet" href="style.css" />
+  <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+</head>
+<body>
+  <div class="topbar"></div>
+  <div class="container">
+    <header>
+      <a class="brand" href="index.html">Tuan Trung (PNO)</a>
+      <nav>
+        <a href="index.html">Blog</a>
+        <a href="cv.pdf" target="_blank" rel="noopener">CV (PDF)</a>
+        <a href="https://github.com/DontAskMeWhy0507" target="_blank" rel="noopener">GitHub</a>
+      </nav>
+    </header>
+
+    <article id="article">
+      <p style="color: var(--muted);">Loading post...</p>
+    </article>
+
+    <footer>
+      <a href="index.html" style="color: var(--steel); text-decoration: none;">← Back to all posts</a>
+    </footer>
+  </div>
+
+  <script>
+    const params = new URLSearchParams(window.location.search);
+    const slug = params.get('slug') || 'hello-world';
+    fetch(`posts/${encodeURIComponent(slug)}.md`)
+      .then(r => {
+        if (!r.ok) throw new Error('Not found');
+        return r.text();
+      })
+      .then(md => {
+        const el = document.getElementById('article');
+        el.innerHTML = marked.parse(md);
+        const h1 = el.querySelector('h1');
+        if (h1) document.title = `${h1.textContent} — Tuan Trung (PNO)`;
+      })
+      .catch(() => {
+        document.getElementById('article').innerHTML =
+          '<h1>Post not found</h1><p>Return to the <a href="index.html">homepage</a>.</p>';
+      });
+  </script>
+</body>
+</html>

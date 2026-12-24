@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vu Tien Tuan Trung (PNO) — Blog & CV</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="topbar"></div>
+  <div class="container">
+    <header>
+      <a class="brand" href="index.html">Tuan Trung (PNO)</a>
+      <nav>
+        <a href="index.html" class="active">Blog</a>
+        <a href="cv.pdf" target="_blank" rel="noopener">CV (PDF)</a>
+        <a href="https://github.com/DontAskMeWhy0507" target="_blank" rel="noopener">GitHub</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero">
+        <h1>Hi, I'm Vu Tien Tuan Trung</h1>
+        <p>
+          Information Systems student at VNU-UET (Hanoi, Vietnam). Writing about
+          <strong>ML/AI-powered network security</strong>, <strong>CAN bus intrusion detection</strong>,
+          <strong>data analysis</strong>, and everyday utilities.
+        </p>
+        <div class="actions">
+          <a class="btn btn-primary" href="cv.pdf" target="_blank" rel="noopener">View CV (PDF)</a>
+          <a class="btn btn-outline" href="https://github.com/DontAskMeWhy0507" target="_blank" rel="noopener">GitHub Profile</a>
+        </div>
+      </section>
+
+      <div class="section-title">Posts</div>
+      <div class="post-list" id="post-list">
+        <p style="color: var(--muted);">Loading posts...</p>
+      </div>
+    </main>
+
+    <footer>
+      © 2026 Vu Tien Tuan Trung · Hosted on GitHub Pages
+    </footer>
+  </div>
+
+  <script>
+    fetch('posts/posts.json')
+      .then(r => r.json())
+      .then(posts => {
+        const list = document.getElementById('post-list');
+        if (!posts.length) {
+          list.innerHTML = '<p style="color: var(--muted);">No posts yet.</p>';
+          return;
+        }
+        list.innerHTML = posts.map(p => `
+          <a class="post-card" href="post.html?slug=${encodeURIComponent(p.slug)}">
+            <div class="post-meta">${p.date}${p.tag ? ' · ' + p.tag : ''}</div>
+            <h3>${p.title}</h3>
+            <p>${p.summary}</p>
+          </a>
+        `).join('');
+      })
+      .catch(() => {
+        document.getElementById('post-list').innerHTML =
+          '<p style="color: var(--muted);">Could not load posts.</p>';
+      });
+  </script>
+</body>
+</html>
